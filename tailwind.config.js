@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
   content: [
     "./index.html",
     "./src/**/*.{js,jsx,ts,tsx}",
@@ -8,17 +8,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Primary Colors
+        // Legacy Colors (maintained for backward compatibility)
         'primary-indigo': '#1E1E2F',
         'primary-lavender': '#BFAAE3',
         'gold-ochre': '#F5C77E',
-        
-        // Secondary Colors
         'moonstone-gray': '#2F2F3D',
         'rose-quartz': '#EAB7B7',
         'cloud-white': '#F8F8F8',
         
-        // Semantic Colors
+        // Enhanced Semantic Colors
         primary: {
           50: '#f4f3ff',
           100: '#ebe9fe',
@@ -70,6 +68,57 @@ export default {
           800: '#2F2F3D',
           900: '#1E1E2F',
           950: '#0f0f23'
+        },
+        
+        // Phase 2: Semantic Color System
+        surface: {
+          primary: '#F8F8F8',
+          secondary: '#FFFFFF',
+          tertiary: '#2F2F3D',
+          overlay: 'rgba(30, 30, 47, 0.8)',
+          elevated: '#FFFFFF',
+          sunken: '#F3F4F6',
+          border: 'rgba(191, 170, 227, 0.2)',
+          'border-strong': 'rgba(191, 170, 227, 0.4)'
+        },
+        content: {
+          primary: '#1E1E2F',
+          secondary: '#2F2F3D',
+          tertiary: '#6B7280',
+          accent: '#BFAAE3',
+          inverse: '#F8F8F8',
+          placeholder: '#9CA3AF',
+          disabled: '#D1D5DB'
+        },
+        interactive: {
+          primary: '#F5C77E',
+          'primary-hover': '#F59E0B',
+          'primary-active': '#D97706',
+          secondary: '#BFAAE3',
+          'secondary-hover': '#A78BFA',
+          'secondary-active': '#8B5CF6',
+          tertiary: '#EAB7B7',
+          'tertiary-hover': '#F472B6',
+          danger: '#EF4444',
+          'danger-hover': '#DC2626',
+          success: '#10B981',
+          'success-hover': '#059669',
+          warning: '#F59E0B',
+          'warning-hover': '#D97706'
+        },
+        feedback: {
+          error: '#EF4444',
+          'error-bg': '#FEF2F2',
+          'error-border': '#FECACA',
+          success: '#10B981',
+          'success-bg': '#ECFDF5',
+          'success-border': '#BBF7D0',
+          warning: '#F59E0B',
+          'warning-bg': '#FFFBEB',
+          'warning-border': '#FDE68A',
+          info: '#3B82F6',
+          'info-bg': '#EFF6FF',
+          'info-border': '#DBEAFE'
         }
       },
       fontFamily: {
@@ -81,37 +130,54 @@ export default {
         'mono': ['ui-monospace', 'SFMono-Regular']
       },
       fontSize: {
-        'h1': ['2.25rem', { lineHeight: '1.2', letterSpacing: '-0.025em' }],
-        'h2': ['1.875rem', { lineHeight: '1.2', letterSpacing: '-0.025em' }],
-        'h3': ['1.5rem', { lineHeight: '1.3', letterSpacing: '-0.025em' }],
-        'h4': ['1.25rem', { lineHeight: '1.3', letterSpacing: '-0.025em' }],
-        'h5': ['1.125rem', { lineHeight: '1.4', letterSpacing: '-0.025em' }],
-        'h6': ['1rem', { lineHeight: '1.4', letterSpacing: '-0.025em' }],
-        'body-large': ['1.125rem', { lineHeight: '1.5' }],
-        'body-base': ['1rem', { lineHeight: '1.5' }],
-        'body-small': ['0.875rem', { lineHeight: '1.5' }],
-        'caption': ['0.75rem', { lineHeight: '1.5' }],
-        'overline': ['0.75rem', { lineHeight: '1.5', letterSpacing: '0.1em', textTransform: 'uppercase' }]
+        // Enhanced Typography with Fluid Scaling
+        'h1': ['clamp(1.75rem, 4vw, 2.25rem)', { lineHeight: '1.2', letterSpacing: '-0.025em' }],
+        'h2': ['clamp(1.5rem, 3.5vw, 1.875rem)', { lineHeight: '1.2', letterSpacing: '-0.025em' }],
+        'h3': ['clamp(1.25rem, 3vw, 1.5rem)', { lineHeight: '1.3', letterSpacing: '-0.025em' }],
+        'h4': ['clamp(1.125rem, 2.5vw, 1.25rem)', { lineHeight: '1.3', letterSpacing: '-0.025em' }],
+        'h5': ['clamp(1rem, 2vw, 1.125rem)', { lineHeight: '1.4', letterSpacing: '-0.025em' }],
+        'h6': ['clamp(0.875rem, 1.5vw, 1rem)', { lineHeight: '1.4', letterSpacing: '-0.025em' }],
+        'body-large': ['clamp(1rem, 2.5vw, 1.125rem)', { lineHeight: '1.5' }],
+        'body-base': ['clamp(0.875rem, 2vw, 1rem)', { lineHeight: '1.5' }],
+        'body-small': ['clamp(0.75rem, 1.5vw, 0.875rem)', { lineHeight: '1.5' }],
+        'caption': ['clamp(0.625rem, 1.25vw, 0.75rem)', { lineHeight: '1.5' }],
+        'overline': ['clamp(0.625rem, 1.25vw, 0.75rem)', { lineHeight: '1.5', letterSpacing: '0.1em', textTransform: 'uppercase' }],
+        
+        // Static sizes for precise control
+        'display-large': ['3rem', { lineHeight: '1.1', letterSpacing: '-0.025em' }],
+        'display-medium': ['2.5rem', { lineHeight: '1.1', letterSpacing: '-0.025em' }],
+        'display-small': ['2rem', { lineHeight: '1.2', letterSpacing: '-0.025em' }]
       },
       spacing: {
-        'xs': '0.25rem',    // 4px
-        'sm': '0.5rem',     // 8px
-        'md': '1rem',       // 16px
-        'lg': '1.5rem',     // 24px
-        'xl': '2rem',       // 32px
-        '2xl': '3rem',      // 48px
-        '3xl': '4rem',      // 64px
-        '4xl': '6rem',      // 96px
-        '5xl': '8rem',      // 128px
+        'xs': '0.25rem',
+        'sm': '0.5rem',
+        'md': '1rem',
+        'lg': '1.5rem',
+        'xl': '2rem',
+        '2xl': '3rem',
+        '3xl': '4rem',
+        '4xl': '6rem',
+        '5xl': '8rem',
+        
+        // Fluid spacing for responsive design
+        'container-xs': 'clamp(1rem, 5vw, 1.5rem)',
+        'container-sm': 'clamp(1.5rem, 6vw, 2rem)',
+        'container-md': 'clamp(2rem, 8vw, 3rem)',
+        'container-lg': 'clamp(3rem, 10vw, 4rem)',
+        'section': 'clamp(2rem, 8vw, 4rem)',
+        'section-large': 'clamp(4rem, 12vw, 8rem)'
       },
       borderRadius: {
-        'xs': '0.125rem',   // 2px
-        'sm': '0.25rem',    // 4px
-        'md': '0.375rem',   // 6px
-        'lg': '0.5rem',     // 8px
-        'xl': '0.75rem',    // 12px
-        '2xl': '1rem',      // 16px
-        '3xl': '1.5rem',    // 24px
+        'xs': '0.125rem',
+        'sm': '0.25rem',
+        'md': '0.375rem',
+        'lg': '0.5rem',
+        'xl': '0.75rem',
+        '2xl': '1rem',
+        '3xl': '1.5rem',
+        'card': '0.75rem',
+        'button': '0.375rem',
+        'input': '0.375rem'
       },
       boxShadow: {
         'elevation-1': '0 1px 3px rgba(30, 30, 47, 0.1), 0 1px 2px rgba(30, 30, 47, 0.06)',
@@ -121,27 +187,41 @@ export default {
         'elevation-5': '0 25px 50px rgba(30, 30, 47, 0.25)',
         'inner-glow': 'inset 0 2px 4px rgba(191, 170, 227, 0.1)',
         'focus-ring': '0 0 0 3px rgba(191, 170, 227, 0.3)',
-        'mystical': '0 8px 32px rgba(191, 170, 227, 0.15), 0 4px 16px rgba(245, 199, 126, 0.1)'
+        'focus-ring-error': '0 0 0 3px rgba(239, 68, 68, 0.3)',
+        'focus-ring-success': '0 0 0 3px rgba(16, 185, 129, 0.3)',
+        'mystical': '0 8px 32px rgba(191, 170, 227, 0.15), 0 4px 16px rgba(245, 199, 126, 0.1)',
+        'card-hover': '0 12px 24px rgba(30, 30, 47, 0.15), 0 6px 12px rgba(191, 170, 227, 0.1)'
       },
       backgroundImage: {
         'gradient-mystical': 'linear-gradient(135deg, rgba(191, 170, 227, 0.1) 0%, rgba(245, 199, 126, 0.1) 100%)',
         'gradient-warm': 'linear-gradient(135deg, rgba(245, 199, 126, 0.2) 0%, rgba(234, 183, 183, 0.2) 100%)',
         'gradient-ethereal': 'linear-gradient(135deg, rgba(191, 170, 227, 0.15) 0%, rgba(248, 248, 248, 0.1) 100%)',
-        'gradient-depth': 'linear-gradient(180deg, rgba(30, 30, 47, 0.8) 0%, rgba(47, 47, 61, 0.6) 100%)'
+        'gradient-depth': 'linear-gradient(180deg, rgba(30, 30, 47, 0.8) 0%, rgba(47, 47, 61, 0.6) 100%)',
+        'gradient-surface': 'linear-gradient(135deg, rgba(248, 248, 248, 1) 0%, rgba(255, 255, 255, 1) 100%)',
+        'gradient-interactive': 'linear-gradient(135deg, rgba(245, 199, 126, 1) 0%, rgba(249, 115, 22, 1) 100%)'
       },
       animation: {
         'fade-in': 'fadeIn 0.3s ease-in-out',
+        'fade-in-up': 'fadeInUp 0.6s ease-out',
         'slide-up': 'slideUp 0.3s ease-out',
         'slide-down': 'slideDown 0.3s ease-out',
+        'slide-in-right': 'slideInRight 0.3s ease-out',
+        'slide-in-left': 'slideInLeft 0.3s ease-out',
         'scale-in': 'scaleIn 0.2s ease-out',
         'shimmer': 'shimmer 2s linear infinite',
         'pulse-soft': 'pulseSoft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 3s ease-in-out infinite'
+        'float': 'float 3s ease-in-out infinite',
+        'bounce-gentle': 'bounceGentle 1s ease-in-out infinite',
+        'glow': 'glow 2s ease-in-out infinite alternate'
       },
       keyframes: {
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' }
+        },
+        fadeInUp: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' }
         },
         slideUp: {
           '0%': { transform: 'translateY(10px)', opacity: '0' },
@@ -150,6 +230,14 @@ export default {
         slideDown: {
           '0%': { transform: 'translateY(-10px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' }
+        },
+        slideInRight: {
+          '0%': { transform: 'translateX(20px)', opacity: '0' },
+          '100%': { transform: 'translateX(0)', opacity: '1' }
+        },
+        slideInLeft: {
+          '0%': { transform: 'translateX(-20px)', opacity: '0' },
+          '100%': { transform: 'translateX(0)', opacity: '1' }
         },
         scaleIn: {
           '0%': { transform: 'scale(0.95)', opacity: '0' },
@@ -166,135 +254,41 @@ export default {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-6px)' }
+        },
+        bounceGentle: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-4px)' }
+        },
+        glow: {
+          '0%': { boxShadow: '0 0 5px rgba(191, 170, 227, 0.2)' },
+          '100%': { boxShadow: '0 0 20px rgba(191, 170, 227, 0.4)' }
         }
       },
       transitionTimingFunction: {
         'bounce-soft': 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
-        'ease-mystical': 'cubic-bezier(0.4, 0, 0.2, 1)'
+        'ease-mystical': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'ease-smooth': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'ease-spring': 'cubic-bezier(0.175, 0.885, 0.32, 1.275)'
       },
       backdropBlur: {
         'xs': '2px',
         'sm': '4px',
         'md': '8px',
         'lg': '12px',
-        'xl': '16px'
+        'xl': '16px',
+        '2xl': '24px'
+      },
+      zIndex: {
+        'dropdown': '1000',
+        'sticky': '1020',
+        'fixed': '1030',
+        'modal-backdrop': '1040',
+        'modal': '1050',
+        'popover': '1060',
+        'tooltip': '1070',
+        'toast': '1080'
       }
-    },
-  },
-  plugins: [
-    // Custom plugin for design system utilities
-    function({ addUtilities, addComponents, theme }) {
-      // Focus ring utilities
-      addUtilities({
-        '.focus-ring': {
-          '&:focus': {
-            outline: 'none',
-            boxShadow: theme('boxShadow.focus-ring')
-          }
-        },
-        '.focus-ring-inset': {
-          '&:focus': {
-            outline: 'none',
-            boxShadow: `inset ${theme('boxShadow.focus-ring')}`
-          }
-        }
-      })
-
-      // Text utilities
-      addUtilities({
-        '.text-balance': {
-          textWrap: 'balance'
-        },
-        '.text-pretty': {
-          textWrap: 'pretty'
-        }
-      })
-
-      // Accessibility utilities
-      addUtilities({
-        '.sr-only': {
-          position: 'absolute',
-          width: '1px',
-          height: '1px',
-          padding: '0',
-          margin: '-1px',
-          overflow: 'hidden',
-          clip: 'rect(0, 0, 0, 0)',
-          whiteSpace: 'nowrap',
-          border: '0'
-        },
-        '.not-sr-only': {
-          position: 'static',
-          width: 'auto',
-          height: 'auto',
-          padding: '0',
-          margin: '0',
-          overflow: 'visible',
-          clip: 'auto',
-          whiteSpace: 'normal'
-        }
-      })
-
-      // Brand component styles
-      addComponents({
-        '.btn-primary': {
-          backgroundColor: theme('colors.gold-ochre'),
-          color: theme('colors.primary-indigo'),
-          padding: `${theme('spacing.sm')} ${theme('spacing.lg')}`,
-          borderRadius: theme('borderRadius.md'),
-          fontWeight: '500',
-          fontSize: theme('fontSize.body-base[0]'),
-          lineHeight: theme('fontSize.body-base[1].lineHeight'),
-          transition: 'all 0.2s ease',
-          boxShadow: theme('boxShadow.elevation-2'),
-          '&:hover': {
-            backgroundColor: theme('colors.accent.500'),
-            transform: 'translateY(-1px)',
-            boxShadow: theme('boxShadow.elevation-3')
-          },
-          '&:focus': {
-            outline: 'none',
-            boxShadow: `${theme('boxShadow.elevation-3')}, ${theme('boxShadow.focus-ring')}`
-          },
-          '&:active': {
-            transform: 'translateY(0)',
-            boxShadow: theme('boxShadow.elevation-1')
-          }
-        },
-        '.btn-secondary': {
-          backgroundColor: 'transparent',
-          color: theme('colors.primary-lavender'),
-          border: `1px solid ${theme('colors.primary-lavender')}`,
-          padding: `${theme('spacing.sm')} ${theme('spacing.lg')}`,
-          borderRadius: theme('borderRadius.md'),
-          fontWeight: '500',
-          fontSize: theme('fontSize.body-base[0]'),
-          lineHeight: theme('fontSize.body-base[1].lineHeight'),
-          transition: 'all 0.2s ease',
-          '&:hover': {
-            backgroundColor: theme('colors.primary-lavender'),
-            color: theme('colors.cloud-white'),
-            transform: 'translateY(-1px)',
-            boxShadow: theme('boxShadow.elevation-2')
-          },
-          '&:focus': {
-            outline: 'none',
-            boxShadow: theme('boxShadow.focus-ring')
-          }
-        },
-        '.card-mystical': {
-          backgroundColor: theme('colors.cloud-white'),
-          borderRadius: theme('borderRadius.xl'),
-          padding: theme('spacing.lg'),
-          boxShadow: theme('boxShadow.mystical'),
-          border: `1px solid rgba(191, 170, 227, 0.1)`,
-          transition: 'all 0.3s ease',
-          '&:hover': {
-            transform: 'translateY(-2px)',
-            boxShadow: theme('boxShadow.elevation-4')
-          }
-        }
-      })
     }
-  ],
+  },
+  plugins: []
 }
